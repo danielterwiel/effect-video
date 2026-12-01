@@ -2,7 +2,7 @@ import { execFile } from "node:child_process"
 import { existsSync } from "node:fs"
 import { mkdir, mkdtemp, readdir, readFile, rm, writeFile } from "node:fs/promises"
 import { homedir, tmpdir } from "node:os"
-import { join, resolve } from "node:path"
+import { join, relative, resolve } from "node:path"
 import { parseArgs, promisify } from "node:util"
 import * as Narration from "../src/Narration.ts"
 
@@ -10,7 +10,7 @@ const run = promisify(execFile)
 
 const usage = `usage: nub run narrate -- <composition folder> [--voice name | kokoro:<voice>] [--rate wpm] [--speed x] [--model ggml.bin] [--estimate]
   a voice "kokoro:af_heart" uses the open Kokoro-82M model through mlx-audio (uv installs it on first use); other voices use macOS say
-  reads src/compositions/<folder>/script.ts, writes src/compositions/<folder>/narration.ts and out/narration/<folder>.wav`
+  reads src/compositions/<folder>/script.ts (or src/compositions/local/<folder>/), writes narration.ts next to it and out/narration/<folder>.wav`
 
 const { values, positionals } = parseArgs({
   args: process.argv.slice(2).filter((arg, index) => !(index === 0 && arg === "--")),
@@ -32,7 +32,8 @@ if (values.help === true || folder === undefined) {
 }
 
 const root = resolve(import.meta.dirname, "..")
-const source = join(root, "src", "compositions", folder)
+const shared = join(root, "src", "compositions", folder)
+const source = existsSync(shared) ? shared : join(root, "src", "compositions", "local", folder)
 const { script: written } = (await import(join(source, "script.ts"))) as { script: Narration.Script }
 const script: Narration.Script = {
   ...written,
@@ -160,7 +161,7 @@ try {
   }
   await writeFile(
     join(source, "narration.ts"),
-    `import type { Narration } from "../../Narration.ts"\n\nexport const narration: Narration = ${
+    `import type { Narration } from "${relative(source, join(root, "src", "Narration.ts"))}"\n\nexport const narration: Narration = ${
       JSON.stringify(rounded, null, 2)
     }\n`
   )

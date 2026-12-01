@@ -100,17 +100,17 @@ export const narration: Narration = {
         },
         {
           "text": "Encoding",
-          "start": 6.97,
-          "end": 7.58
+          "start": 6.93,
+          "end": 7.47
         },
         {
           "text": "is",
-          "start": 7.58,
-          "end": 7.62
+          "start": 7.47,
+          "end": 8.05
         },
         {
           "text": "slow.",
-          "start": 7.62,
+          "start": 8.05,
           "end": 8.25
         }
       ]
@@ -242,27 +242,27 @@ export const narration: Narration = {
         {
           "text": "when",
           "start": 16.41,
-          "end": 16.55
+          "end": 16.6
         },
         {
           "text": "the",
-          "start": 16.55,
-          "end": 16.67
+          "start": 16.6,
+          "end": 16.75
         },
         {
           "text": "encoder",
-          "start": 16.67,
-          "end": 17.14
+          "start": 16.75,
+          "end": 17.16
         },
         {
           "text": "has",
-          "start": 17.14,
-          "end": 17.34
+          "start": 17.16,
+          "end": 17.35
         },
         {
           "text": "room.",
-          "start": 17.34,
-          "end": 18.11
+          "start": 17.35,
+          "end": 18.05
         }
       ]
     },

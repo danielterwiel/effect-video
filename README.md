@@ -44,7 +44,8 @@ export const Hello = Composition.make({
 })
 ```
 
-Add it to `src/compositions/index.ts`. Shapes are `Rect`, `Circle`, `Path`, `Text`, `Image` and a
+Add it to `src/compositions/index.ts`, or keep it out of git in `src/compositions/local/<folder>/`
+with an `index.ts` that exports `compositions` (the folder is ignored and picked up automatically). Shapes are `Rect`, `Circle`, `Path`, `Text`, `Image` and a
 nestable `Group` (translate, rotate, scale, opacity). List the image URLs a composition draws in
 `images`: the encoder loads them before the first frame.
 
