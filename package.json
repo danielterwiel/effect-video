@@ -1,0 +1,45 @@
+{
+  "name": "effect-video",
+  "private": true,
+  "type": "module",
+  "version": "0.0.0",
+  "description": "Code-driven video with Effect UI: canvas compositions encoded with WebCodecs, plus an agent skill for narrated codebase explainer videos",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/danielterwiel/effect-video"
+  },
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "render": "node scripts/render.ts",
+    "narrate": "node scripts/narrate.ts",
+    "smoke": "node scripts/smoke.ts",
+    "check": "tsc --noEmit && vitest run && vite build"
+  },
+  "dependencies": {
+    "@effect/ui": "https://pkg.pr.new/Effect-TS/ui/@effect/ui@6679263",
+    "effect": "^4.1.6",
+    "mediabunny": "^1.66.5"
+  },
+  "devDependencies": {
+    "@effect/vitest": "^4.1.6",
+    "@types/node": "^26.6.11",
+    "playwright-core": "^1.65.1",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.0",
+    "vitest": "^5.1.2"
+  },
+  "devEngines": {
+    "packageManager": {
+      "name": "nub",
+      "version": "^0.9.7",
+      "onFail": "ignore"
+    }
+  }
+}
